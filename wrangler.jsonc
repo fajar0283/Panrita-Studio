@@ -18,9 +18,3 @@
   ]
 }
 {
-  // ...
-  "observability": {
-    "enabled": false
-  },
-  // ...
-}
