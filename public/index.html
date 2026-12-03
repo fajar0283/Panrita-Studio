@@ -98,9 +98,24 @@ input,select,textarea{width:100%;border:1px solid var(--line);background:var(--b
 .loginBox p{color:var(--mut);margin:0 0 18px;font-size:14px}
 #loginMsg{min-height:20px;color:var(--bad);font-size:13px;margin-top:10px}
 #syncStatus{font-size:12px;color:var(--mut);margin-left:10px}
-.topActions{display:flex;align-items:center;gap:8px}\n</style>
+.topActions{display:flex;align-items:center;gap:8px}
+#cur{z-index:2000}
+.loginBox form{margin:0}
+.loginBox .btn{width:100%;margin-top:16px;font-family:Anton,Impact,sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.loginBox .btn:disabled{opacity:.6;cursor:wait}
+</style>
 </head>
 <body>
+<div id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+<form class="loginBox" id="loginForm" autocomplete="on">
+<h2 id="loginTitle">Panrita Studio</h2>
+<p>Masukkan token untuk membuka Board Tracking.</p>
+<label for="loginPassword">Token</label>
+<input id="loginPassword" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Tempel token di sini" required>
+<button class="btn primary" id="loginButton" type="submit">Masuk</button>
+<div id="loginMsg" role="alert" aria-live="polite"></div>
+</form>
+</div>
 <div id="cur"></div>
 <header class="hero">
 <div class="top"><span>Panrita Studio, Makassar <span id="syncStatus">• Menghubungkan...</span></span><div class="topActions"><button id="th" type="button">Ganti tema</button><button id="logout" type="button">Keluar</button></div></div>
@@ -303,7 +318,7 @@ loginForm.addEventListener("submit",async e=>{
   e.preventDefault();loginMsg.textContent="Memeriksa...";
   const button=$("#loginButton");button.disabled=true;
   try{await api("/api/login",{method:"POST",body:JSON.stringify({password:$("#loginPassword").value})});await boot();loginMsg.textContent=""}
-  catch(err){loginMsg.textContent=err.message||"Password salah."}
+  catch(err){loginMsg.textContent=err.status===401?"Token salah.":(err.message||"Gagal masuk.")}
   finally{button.disabled=false}
 });
 $("#logout").onclick=async()=>{try{await api("/api/logout",{method:"POST",body:"{}"})}catch(e){}showLogin();setSync("Keluar")};
