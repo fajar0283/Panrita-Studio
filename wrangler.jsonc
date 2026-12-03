@@ -9,7 +9,7 @@
       "/api/*"
     ]
   },
-  "d1_databases": [223314f8-c1b7-48c2-98b7-725b36448c3a
+  "d1_databases": [
     {
       "binding": "DB",
       "database_name": "panritastd",
